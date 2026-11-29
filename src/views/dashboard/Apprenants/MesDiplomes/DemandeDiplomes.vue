@@ -161,19 +161,16 @@
                     >
                 </div>
 
-                <div class="form-group">
+                <!-- <div class="form-group">
                     <label>Période de formation</label>
                     <input
                         v-model.trim="form.periode_formation"
                         type="text"
                         placeholder="Exemple : Janvier à Juin 2026"
                     >
-                </div>
+                </div> -->
 
-                <div class="form-group">
-                    <label>Module suivi</label>
-                    <input v-model.trim="form.module_suivi" type="text">
-                </div>
+
 
                 <div class="form-group">
                     <label>Année académique</label>
@@ -263,7 +260,6 @@ const form = reactive({
     formation: "",
     duree_formation: "",
     periode_formation: "",
-    module_suivi: "",
     annee_academique: "",
     lieu_demande: "Saint-Louis"
 });
@@ -330,7 +326,6 @@ const chargerInformations = async () => {
 const reinitialiser = async () => {
     form.type_document = "";
     form.periode_formation = "";
-    form.module_suivi = "";
     form.annee_academique = "";
 
     message.value = "";

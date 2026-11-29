@@ -323,6 +323,19 @@ const routes = [
             },
 
             // =========================
+            // ACTUALITÉS
+            // =========================
+
+            {
+                path: "actualites",
+                name: "actualites-admin",
+                component: () =>
+                    import(
+                        "../views/dashboard/Admin/actualites/ListeActualites.vue"
+                    )
+            },
+
+            // =========================
             // STATISTIQUES
             // =========================
 

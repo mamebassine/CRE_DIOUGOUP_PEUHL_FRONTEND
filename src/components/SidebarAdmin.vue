@@ -100,6 +100,18 @@
                 </RouterLink>
             </li>
 
+            <!-- ACTUALITES -->
+            <li>
+                <RouterLink
+                    to="/dashboard/actualites"
+                    class="menu-link"
+                    active-class="active-menu"
+                >
+                    <i class="fas fa-newspaper"></i>
+                    Actualités
+                </RouterLink>
+            </li>
+
 
 <!-- NOTIFICATIONS -->
             <li>
@@ -293,4 +305,3 @@ const logout = async () => {
     }
 }
 </style>
-

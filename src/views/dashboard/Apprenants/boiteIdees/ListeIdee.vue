@@ -1,3 +1,4 @@
+
 <template>
     <div>
         <div class="page-container">
@@ -429,29 +430,63 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.page-container {
-    padding: 25px;
-    max-width: 1200px;
-    margin: auto;
+/* =========================================
+   RÈGLES GÉNÉRALES
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+========================================= */
+
+.page-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 25px;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   EN-TÊTE
+========================================= */
 
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 25px;
+}
+
+.page-header > div {
+    flex: 1 1 250px;
+    min-width: 0;
 }
 
 .page-header h1 {
     color: #3B5998;
     font-size: 25px;
-    margin-bottom: 8px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
 }
 
 .page-header p {
     color: #666;
+    margin: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 button {
@@ -459,6 +494,8 @@ button {
     border-radius: 7px;
     cursor: pointer;
     font-size: 13px;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 button:disabled {
@@ -467,25 +504,40 @@ button:disabled {
 }
 
 .btn-nouveau {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: #2E7D32;
     color: white;
     padding: 12px 18px;
     border-radius: 8px;
     font-weight: 600;
+    flex-shrink: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .btn-nouveau:hover {
     background: #256529;
 }
 
+/* =========================================
+   STATISTIQUES
+========================================= */
+
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 25px;
 }
 
 .stat-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: white;
     padding: 20px;
     border-radius: 12px;
@@ -494,11 +546,13 @@ button:disabled {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    overflow: hidden;
 }
 
 .stat-card span {
     color: #666;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 .stat-card strong {
@@ -506,17 +560,42 @@ button:disabled {
     color: #3B5998;
 }
 
-.stat-card.nouveau { border-color: #ed9c28; }
-.stat-card.nouveau strong { color: #ed9c28; }
-.stat-card.en-cours { border-color: #1e88e5; }
-.stat-card.en-cours strong { color: #1e88e5; }
-.stat-card.traite { border-color: #2E7D32; }
-.stat-card.traite strong { color: #2E7D32; }
+.stat-card.nouveau {
+    border-color: #ed9c28;
+}
+
+.stat-card.nouveau strong {
+    color: #ed9c28;
+}
+
+.stat-card.en-cours {
+    border-color: #1e88e5;
+}
+
+.stat-card.en-cours strong {
+    color: #1e88e5;
+}
+
+.stat-card.traite {
+    border-color: #2E7D32;
+}
+
+.stat-card.traite strong {
+    color: #2E7D32;
+}
+
+/* =========================================
+   ALERTES
+========================================= */
 
 .alerte {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 14px;
     border-radius: 8px;
     margin-bottom: 18px;
+    overflow-wrap: anywhere;
 }
 
 .alerte.succes {
@@ -529,36 +608,63 @@ button:disabled {
     color: #c62828;
 }
 
+/* =========================================
+   CARTE PRINCIPALE
+========================================= */
+
 .content-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: white;
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
 }
+
+/* =========================================
+   EN-TÊTE DE SECTION
+========================================= */
 
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 22px;
 }
 
 .section-header h2 {
     color: #333;
     font-size: 19px;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .btn-actualiser {
     background: #f0f3f8;
     color: #3B5998;
     padding: 9px 14px;
+    flex-shrink: 0;
 }
 
+/* =========================================
+   ÉTAT VIDE
+========================================= */
+
 .vide {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     text-align: center;
     padding: 40px 15px;
     color: #777;
+    overflow-wrap: anywhere;
 }
 
 .vide-icone {
@@ -573,53 +679,155 @@ button:disabled {
 
 .vide p {
     margin-bottom: 18px;
-}
-
-.table-container {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 800px;
-}
-
-th, td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-    font-size: 14px;
-}
-
-th {
-    background: #f7f8fa;
-    color: #444;
-}
-
-td {
-    color: #555;
-}
-
-.colonne-objet {
-    max-width: 280px;
     overflow-wrap: anywhere;
 }
 
+/* =========================================
+   TABLEAU (identique à la page Diplômes)
+========================================= */
+
+.table-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: visible;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.table-container table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.table-container thead {
+    background: #173b63;
+}
+
+.table-container th {
+    padding: 16px 14px;
+    background: #173b63;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.table-container td {
+    padding: 16px 14px;
+    color: #526477;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.table-container th:first-child,
+.table-container td:first-child {
+    padding-left: 22px;
+}
+
+.table-container th:last-child,
+.table-container td:last-child {
+    padding-right: 22px;
+}
+
+.table-container tbody tr {
+    transition: background 0.2s;
+}
+
+.table-container tbody tr:hover {
+    background: #f5f9fd;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Largeur des six colonnes */
+
+.table-container th:nth-child(1),
+.table-container td:nth-child(1) {
+    width: 14%;
+}
+
+.table-container th:nth-child(2),
+.table-container td:nth-child(2) {
+    width: 19%;
+}
+
+.table-container th:nth-child(3),
+.table-container td:nth-child(3) {
+    width: 17%;
+}
+
+.table-container th:nth-child(4),
+.table-container td:nth-child(4) {
+    width: 13%;
+}
+
+.table-container th:nth-child(5),
+.table-container td:nth-child(5) {
+    width: 18%;
+}
+
+.table-container th:nth-child(6),
+.table-container td:nth-child(6) {
+    width: 19%;
+}
+
+/* Objet du message */
+
+.colonne-objet {
+    color: #263f5b;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
 .badge-type {
+    display: inline-block;
+    max-width: 100%;
     background: #eef2f8;
     color: #3B5998;
-    padding: 5px 10px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: center;
 }
 
 .badge-statut {
     display: inline-block;
-    padding: 6px 11px;
+    max-width: 100%;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: center;
 }
 
 .badge-statut.nouveau {
@@ -638,27 +846,52 @@ td {
 }
 
 .badge-reponse {
+    display: inline-block;
+    max-width: 100%;
     background: #e8f5e9;
     color: #2E7D32;
-    padding: 5px 10px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: center;
 }
 
 .pas-de-reponse {
     color: #aaa;
 }
 
+/* =========================================
+   BOUTONS D'ACTION
+========================================= */
+
 .actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
 }
 
 .actions button {
-    padding: 8px 12px;
-    font-weight: 600;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.actions button:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .btn-voir {
@@ -666,24 +899,38 @@ td {
     color: #3B5998;
 }
 
+.btn-voir:hover {
+    background: #cfe2fa;
+}
+
 .btn-modifier {
     background: #fff3cd;
     color: #856404;
 }
 
-/* FENETRES (préfixe dip- pour éviter les conflits CSS) */
+.btn-modifier:hover {
+    background: #ffe4a8;
+}
+
+/* =========================================
+   MODALES
+========================================= */
+
 .dip-overlay {
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    background: rgba(0, 0, 0, 0.65);
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    inset: 0 !important;
     z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.65);
     visibility: visible !important;
     opacity: 1 !important;
 }
@@ -692,54 +939,82 @@ td {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background: white;
+    position: relative;
     width: 100%;
     max-width: 640px;
-    max-height: 90vh;
-    overflow-y: auto;
+    min-width: 0;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
     padding: 25px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: white;
     border-radius: 12px;
-    position: relative;
     box-shadow: 0 10px 40px #00000030;
 }
+
+/* En-tête de la modale */
 
 .dip-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 18px;
 }
 
 .dip-header h2 {
     color: #3B5998;
     font-size: 20px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .btn-fermer {
+    flex-shrink: 0;
     background: #f1f1f1;
     font-size: 22px;
     padding: 3px 10px;
 }
 
+/* =========================================
+   INFORMATIONS DU MESSAGE
+========================================= */
+
 .infos-message {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px 14px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 14px;
 }
 
 .infos-message p {
+    min-width: 0;
     color: #555;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 .objet-message {
     color: #333;
     margin: 6px 0 10px;
+    max-width: 100%;
     overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 .texte-message {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: #f7f8fa;
     border-left: 4px solid #3B5998;
     border-radius: 6px;
@@ -748,14 +1023,23 @@ td {
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    word-break: normal;
     margin-bottom: 16px;
 }
 
+/* =========================================
+   RÉPONSE DU CENTRE
+========================================= */
+
 .bloc-reponse {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: #edf7ef;
     border-left: 4px solid #2E7D32;
     border-radius: 6px;
     padding: 14px;
+    overflow-wrap: anywhere;
 }
 
 .bloc-reponse h4 {
@@ -768,6 +1052,7 @@ td {
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    word-break: normal;
     margin-bottom: 8px;
 }
 
@@ -776,17 +1061,28 @@ td {
 }
 
 .bloc-attente {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: #f0f5ff;
     color: #3B5998;
     padding: 14px;
     border-radius: 6px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
+
+/* =========================================
+   FORMULAIRE
+========================================= */
 
 .formulaire {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .formulaire label {
@@ -798,7 +1094,10 @@ td {
 .formulaire input,
 .formulaire select,
 .formulaire textarea {
+    display: block;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 11px;
     border: 1px solid #ddd;
     border-radius: 6px;
@@ -807,20 +1106,35 @@ td {
     box-sizing: border-box;
 }
 
+.formulaire textarea {
+    resize: vertical;
+}
+
 .formulaire small {
     color: #777;
+    overflow-wrap: anywhere;
 }
+
+/* =========================================
+   PIED DE MODALE
+========================================= */
 
 .dip-footer {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
     margin-top: 20px;
 }
 
 .dip-footer button {
+    max-width: 100%;
     padding: 10px 16px;
     font-weight: 600;
+    white-space: normal;
 }
 
 .btn-annuler {
@@ -833,26 +1147,120 @@ td {
     color: white;
 }
 
-@media (max-width: 800px) {
+/* =========================================
+   RESPONSIVE - TABLETTES
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-container {
+        padding: 20px;
     }
 }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 900px) {
+
+    .table-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-container table {
+        min-width: 780px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - PETITS ÉCRANS
+========================================= */
+
+@media screen and (max-width: 800px) {
+
+    .page-container {
+        padding: 18px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .infos-message {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dip-modal {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILES
+========================================= */
+
+@media screen and (max-width: 600px) {
+
     .page-container {
         padding: 12px;
     }
 
-    .stats-grid {
-        grid-template-columns: 1fr;
+    .page-header {
+        align-items: flex-start;
     }
 
-    .infos-message {
-        grid-template-columns: 1fr;
+    .page-header > div {
+        flex-basis: 100%;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .content-card {
+        padding: 14px;
     }
 
     .btn-nouveau {
+        width: 100%;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .table-container table {
+        min-width: 780px;
+    }
+
+    .dip-overlay {
+        padding: 10px;
+    }
+
+    .dip-modal {
+        max-height: calc(100dvh - 20px);
+        padding: 16px;
+    }
+
+    .dip-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dip-footer button {
         width: 100%;
     }
 }

@@ -439,10 +439,21 @@ onMounted(() => {
 });
 </script>
 
+
 <style scoped>
+
+/* ================= CONTENEUR PRINCIPAL ================= */
+
 .page-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 25px;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
+
+/* ================= EN-TÊTE ================= */
 
 .page-header {
     display: flex;
@@ -451,15 +462,23 @@ onMounted(() => {
     gap: 15px;
     flex-wrap: wrap;
     margin-bottom: 25px;
+    min-width: 0;
+}
+
+.page-header > div {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .page-header h1 {
     color: #3B5998;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
 .page-header p {
     color: #777;
+    overflow-wrap: anywhere;
 }
 
 .pastille-non-lus {
@@ -471,13 +490,18 @@ onMounted(() => {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+    max-width: 100%;
+    box-sizing: border-box;
 }
+
+/* ================= BOUTONS ================= */
 
 button {
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 13px;
+    box-sizing: border-box;
 }
 
 button:disabled {
@@ -489,13 +513,18 @@ button:disabled {
     background: #3B5998;
     color: white;
     padding: 11px 18px;
+    flex-shrink: 0;
 }
+
+/* ================= STATISTIQUES ================= */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
     margin-bottom: 25px;
+    width: 100%;
+    min-width: 0;
 }
 
 .stat-card {
@@ -507,11 +536,14 @@ button:disabled {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .stat-card span {
     color: #777;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 .stat-card strong {
@@ -519,17 +551,39 @@ button:disabled {
     color: #3B5998;
 }
 
-.stat-card.nouveau { border-color: #e69b19; }
-.stat-card.nouveau strong { color: #e69b19; }
-.stat-card.en-cours { border-color: #1e88e5; }
-.stat-card.en-cours strong { color: #1e88e5; }
-.stat-card.traite { border-color: #2E7D32; }
-.stat-card.traite strong { color: #2E7D32; }
+.stat-card.nouveau {
+    border-color: #e69b19;
+}
+
+.stat-card.nouveau strong {
+    color: #e69b19;
+}
+
+.stat-card.en-cours {
+    border-color: #1e88e5;
+}
+
+.stat-card.en-cours strong {
+    color: #1e88e5;
+}
+
+.stat-card.traite {
+    border-color: #2E7D32;
+}
+
+.stat-card.traite strong {
+    color: #2E7D32;
+}
+
+/* ================= ALERTES ================= */
 
 .alerte {
     padding: 12px 14px;
     border-radius: 8px;
     margin-bottom: 16px;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .alerte.succes {
@@ -542,18 +596,28 @@ button:disabled {
     color: #c62828;
 }
 
+/* ================= CONTENU ================= */
+
 .content-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: white;
     padding: 22px;
     border-radius: 10px;
     box-shadow: 0 2px 8px #0000000d;
+    box-sizing: border-box;
 }
+
+/* ================= FILTRES ================= */
 
 .filtres {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 20px;
+    width: 100%;
+    min-width: 0;
 }
 
 .filtres input,
@@ -563,39 +627,97 @@ button:disabled {
     border-radius: 6px;
     font-size: 14px;
     font-family: inherit;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .filtres input {
-    flex: 1;
-    min-width: 220px;
+    flex: 1 1 220px;
+    min-width: 0;
 }
+
+.filtres select {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+/* ================= ÉTAT VIDE ================= */
 
 .vide {
     text-align: center;
     padding: 35px 10px;
     color: #777;
+    overflow-wrap: anywhere;
 }
+
+/* ================= TABLEAU ================= */
 
 .table-container {
-    overflow-x: auto;
-}
-
-table {
+    display: block;
     width: 100%;
-    border-collapse: collapse;
-    min-width: 850px;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: visible;
+    box-sizing: border-box;
 }
 
-th, td {
-    padding: 13px;
+/* Le tableau occupe exactement la largeur disponible */
+.table-container table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Répartition des six colonnes */
+.table-container th:nth-child(1),
+.table-container td:nth-child(1) {
+    width: 16%;
+}
+
+.table-container th:nth-child(2),
+.table-container td:nth-child(2) {
+    width: 12%;
+}
+
+.table-container th:nth-child(3),
+.table-container td:nth-child(3) {
+    width: 15%;
+}
+
+.table-container th:nth-child(4),
+.table-container td:nth-child(4) {
+    width: 19%;
+}
+
+.table-container th:nth-child(5),
+.table-container td:nth-child(5) {
+    width: 14%;
+}
+
+.table-container th:nth-child(6),
+.table-container td:nth-child(6) {
+    width: 24%;
+}
+
+th,
+td {
+    padding: 12px 8px;
     text-align: left;
     border-bottom: 1px solid #eee;
-    font-size: 14px;
+    font-size: 13px;
+    vertical-align: middle;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 th {
     background: #f5f7fb;
     color: #3B5998;
+    white-space: normal;
 }
 
 td {
@@ -605,6 +727,7 @@ td {
 .colonne-objet {
     max-width: 260px;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .ligne-non-lue td {
@@ -619,21 +742,30 @@ td {
     margin-right: 6px;
     background: #e69b19;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
+/* ================= BADGES ================= */
+
 .badge-type {
+    display: inline-block;
     background: #eef2f8;
     color: #3B5998;
-    padding: 5px 10px;
+    padding: 5px 8px;
     border-radius: 20px;
     font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .badge-statut {
-    padding: 6px 10px;
+    display: inline-block;
+    padding: 6px 8px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .badge-statut.nouveau {
@@ -651,15 +783,25 @@ td {
     color: #155724;
 }
 
+/* ================= ACTIONS ================= */
+
 .actions {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
 }
 
 .actions button {
-    padding: 8px 12px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 6px;
+    font-size: 12px;
     font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .btn-repondre {
@@ -672,13 +814,14 @@ td {
     color: #c62828;
 }
 
-/* FENETRE (préfixe dip- pour éviter les conflits CSS) */
+/* ================= FENÊTRE MODALE ================= */
+
 .dip-overlay {
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
+    inset: 0 !important;
+    width: 100% !important;
     height: 100vh !important;
+    height: 100dvh !important;
     background: rgba(0, 0, 0, 0.65);
     display: flex !important;
     align-items: center;
@@ -687,6 +830,9 @@ td {
     z-index: 2147483647 !important;
     visibility: visible !important;
     opacity: 1 !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
 }
 
 .dip-modal {
@@ -696,12 +842,16 @@ td {
     background: white;
     width: 100%;
     max-width: 680px;
-    max-height: 90vh;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    min-width: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 25px;
     border-radius: 12px;
     position: relative;
     box-shadow: 0 10px 40px #00000030;
+    box-sizing: border-box;
 }
 
 .dip-header {
@@ -710,36 +860,45 @@ td {
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 18px;
+    min-width: 0;
 }
 
 .dip-header h2 {
     color: #3B5998;
     font-size: 20px;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .btn-fermer {
     background: #f1f1f1;
     font-size: 22px;
     padding: 3px 10px;
+    flex-shrink: 0;
 }
+
+/* ================= INFORMATIONS DU MESSAGE ================= */
 
 .infos-message {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px 16px;
     margin-bottom: 14px;
+    min-width: 0;
 }
 
 .infos-message p {
     color: #555;
     font-size: 14px;
     overflow-wrap: anywhere;
+    min-width: 0;
 }
 
 .objet-message {
     color: #333;
     margin: 6px 0 10px;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .texte-message {
@@ -751,19 +910,27 @@ td {
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    word-break: break-word;
     margin-bottom: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .info-reponse {
     color: #2E7D32;
     font-size: 13px;
     margin-bottom: 14px;
+    overflow-wrap: anywhere;
 }
+
+/* ================= FORMULAIRE ================= */
 
 .formulaire {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
+    width: 100%;
 }
 
 .formulaire label {
@@ -775,6 +942,8 @@ td {
 .formulaire select,
 .formulaire textarea {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 11px;
     border: 1px solid #ddd;
     border-radius: 6px;
@@ -783,15 +952,23 @@ td {
     box-sizing: border-box;
 }
 
+.formulaire textarea {
+    resize: vertical;
+}
+
 .formulaire small {
     color: #777;
+    overflow-wrap: anywhere;
 }
+
+/* ================= PIED DE LA MODALE ================= */
 
 .dip-footer {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
+    flex-wrap: wrap;
 }
 
 .dip-footer button {
@@ -809,9 +986,43 @@ td {
     color: white;
 }
 
-@media (max-width: 800px) {
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .table-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-container table {
+        min-width: 750px;
+        table-layout: auto;
+    }
+
+    .table-container th,
+    .table-container td {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 800px) {
+    .page-container {
+        padding: 20px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .infos-message {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -820,12 +1031,55 @@ td {
         padding: 12px;
     }
 
-    .stats-grid {
-        grid-template-columns: 1fr;
+    .page-header {
+        align-items: flex-start;
     }
 
-    .infos-message {
+    .stats-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .content-card {
+        padding: 14px;
+    }
+
+    .filtres {
+        flex-direction: column;
+    }
+
+    .filtres input,
+    .filtres select {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .table-container table {
+        min-width: 700px;
+    }
+
+    .dip-overlay {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .dip-modal {
+        max-height: calc(100dvh - 20px);
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .dip-header h2 {
+        font-size: 17px;
+    }
+
+    .dip-footer {
+        justify-content: stretch;
+    }
+
+    .dip-footer button {
+        flex: 1 1 auto;
     }
 }
+
 </style>

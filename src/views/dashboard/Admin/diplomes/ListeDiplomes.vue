@@ -131,50 +131,146 @@
 
         <Teleport to="body">
 
-            <!-- DÉTAILS -->
+            <!-- ================= DÉTAILS ================= -->
             <div
                 v-if="demandeSelectionnee && mode === 'details'"
                 class="dip-overlay"
                 @click.self="fermerModal"
             >
                 <div class="dip-modal">
+
                     <div class="dip-header">
-                        <h2>Détails de la demande</h2>
+                        <div class="dip-header-left">
+                            <div class="dip-avatar">
+                                {{ (demandeSelectionnee.prenom || "?").charAt(0) }}{{ (demandeSelectionnee.nom || "").charAt(0) }}
+                            </div>
+
+                            <div>
+                                <h2>Détails de la demande</h2>
+                                <p>
+                                    {{ demandeSelectionnee.prenom }} {{ demandeSelectionnee.nom }}
+                                    · {{ demandeSelectionnee.type_document }}
+                                </p>
+                            </div>
+                        </div>
+
                         <button type="button" class="btn-fermer" @click="fermerModal">×</button>
                     </div>
 
-                    <div class="details-grid">
-                        <p><strong>Prénom :</strong> {{ demandeSelectionnee.prenom }}</p>
-                        <p><strong>Nom :</strong> {{ demandeSelectionnee.nom }}</p>
-                        <p><strong>Type :</strong> {{ demandeSelectionnee.type_document }}</p>
-                        <p><strong>Date de naissance :</strong> {{ formaterDate(demandeSelectionnee.date_naissance) }}</p>
-                        <p><strong>Lieu de naissance :</strong> {{ demandeSelectionnee.lieu_naissance }}</p>
-                        <p><strong>Téléphone :</strong> {{ demandeSelectionnee.telephone }}</p>
-                        <p><strong>Adresse :</strong> {{ demandeSelectionnee.adresse }}</p>
-                        <p><strong>Fonction :</strong> {{ demandeSelectionnee.fonction || "Non renseignée" }}</p>
-                        <p><strong>Formation :</strong> {{ demandeSelectionnee.formation }}</p>
-                        <p><strong>Durée :</strong> {{ demandeSelectionnee.duree_formation || "Non renseignée" }}</p>
-                        <p><strong>Période :</strong> {{ demandeSelectionnee.periode_formation || "Non renseignée" }}</p>
-                        <p><strong>Module :</strong> {{ demandeSelectionnee.module_suivi || "Non renseigné" }}</p>
-                        <p><strong>Année académique :</strong> {{ demandeSelectionnee.annee_academique || "Non renseignée" }}</p>
-                        <p><strong>Lieu de demande :</strong> {{ demandeSelectionnee.lieu_demande || "Non renseigné" }}</p>
-                        <p><strong>Date de demande :</strong> {{ formaterDate(demandeSelectionnee.date_demande) }}</p>
-                        <p><strong>Statut :</strong> {{ libelleStatut(demandeSelectionnee.statut) }}</p>
+                    <div class="dip-body">
 
-                        <p v-if="demandeSelectionnee.motif_refus">
-                            <strong>Motif du refus :</strong>
-                            {{ demandeSelectionnee.motif_refus }}
-                        </p>
+                        <div class="detail-section">
+                            <h3 class="detail-title">Informations de l'apprenant</h3>
 
-                        <p v-if="demandeSelectionnee.numero_document">
-                            <strong>N° document :</strong>
-                            {{ demandeSelectionnee.numero_document }}
-                        </p>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span>Prénom</span>
+                                    <strong>{{ demandeSelectionnee.prenom }}</strong>
+                                </div>
 
-                        <p v-if="demandeSelectionnee.date_delivrance">
-                            <strong>Date de délivrance :</strong>
-                            {{ formaterDate(demandeSelectionnee.date_delivrance) }}
-                        </p>
+                                <div class="detail-item">
+                                    <span>Nom</span>
+                                    <strong>{{ demandeSelectionnee.nom }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Date de naissance</span>
+                                    <strong>{{ formaterDate(demandeSelectionnee.date_naissance) }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Lieu de naissance</span>
+                                    <strong>{{ demandeSelectionnee.lieu_naissance }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Téléphone</span>
+                                    <strong>{{ demandeSelectionnee.telephone }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Fonction</span>
+                                    <strong>{{ demandeSelectionnee.fonction || "Non renseignée" }}</strong>
+                                </div>
+
+                                <div class="detail-item full">
+                                    <span>Adresse</span>
+                                    <strong>{{ demandeSelectionnee.adresse }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="detail-title">Formation suivie</h3>
+
+                            <div class="detail-grid">
+                                <div class="detail-item full">
+                                    <span>Formation</span>
+                                    <strong>{{ demandeSelectionnee.formation }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Durée</span>
+                                    <strong>{{ demandeSelectionnee.duree_formation || "Non renseignée" }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Période</span>
+                                    <strong>{{ demandeSelectionnee.periode_formation || "Non renseignée" }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Année académique</span>
+                                    <strong>{{ demandeSelectionnee.annee_academique || "Non renseignée" }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="detail-title">Suivi de la demande</h3>
+
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span>Document demandé</span>
+                                    <strong>{{ demandeSelectionnee.type_document }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Statut</span>
+                                    <strong>
+                                        <span :class="['badge-statut', demandeSelectionnee.statut]">
+                                            {{ libelleStatut(demandeSelectionnee.statut) }}
+                                        </span>
+                                    </strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Date de la demande</span>
+                                    <strong>{{ formaterDate(demandeSelectionnee.date_demande) }}</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Lieu de la demande</span>
+                                    <strong>{{ demandeSelectionnee.lieu_demande || "Non renseigné" }}</strong>
+                                </div>
+
+                                <div v-if="demandeSelectionnee.numero_document" class="detail-item">
+                                    <span>N° du document</span>
+                                    <strong>{{ demandeSelectionnee.numero_document }}</strong>
+                                </div>
+
+                                <div v-if="demandeSelectionnee.date_delivrance" class="detail-item">
+                                    <span>Date de délivrance</span>
+                                    <strong>{{ formaterDate(demandeSelectionnee.date_delivrance) }}</strong>
+                                </div>
+
+                                <div v-if="demandeSelectionnee.motif_refus" class="detail-item full detail-refus">
+                                    <span>Motif du refus</span>
+                                    <strong>{{ demandeSelectionnee.motif_refus }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
 
                     <div class="dip-footer">
@@ -182,84 +278,106 @@
                             Fermer
                         </button>
                     </div>
+
                 </div>
             </div>
 
-            <!-- VALIDATION / REFUS -->
+            <!-- ================= VALIDATION / REFUS ================= -->
             <div
                 v-if="demandeSelectionnee && mode === 'traitement'"
                 class="dip-overlay"
                 @click.self="fermerModal"
             >
                 <div class="dip-modal">
-                    <div class="dip-header">
-                        <h2>
-                            {{ statutTraitement === "valide" ? "Valider la demande" : "Refuser la demande" }}
-                        </h2>
 
-                        <button type="button" class="btn-fermer" @click="fermerModal">
-                            ×
-                        </button>
+                    <div :class="['dip-header', statutTraitement === 'valide' ? 'entete-valide' : 'entete-refus']">
+                        <div class="dip-header-left">
+                            <div class="dip-avatar">
+                                {{ statutTraitement === "valide" ? "✓" : "✕" }}
+                            </div>
+
+                            <div>
+                                <h2>
+                                    {{ statutTraitement === "valide" ? "Valider la demande" : "Refuser la demande" }}
+                                </h2>
+                                <p>
+                                    {{ statutTraitement === "valide"
+                                        ? "Confirmez la délivrance du document"
+                                        : "Indiquez la raison du refus" }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-fermer" @click="fermerModal">×</button>
                     </div>
 
-                    <div class="formulaire">
+                    <div class="dip-body formulaire">
 
-                        <p class="recap">
-                            <strong>{{ demandeSelectionnee.prenom }} {{ demandeSelectionnee.nom }}</strong><br>
-                            {{ demandeSelectionnee.type_document }} : {{ demandeSelectionnee.formation }}
-                        </p>
+                        <div class="recap">
+                            <div class="recap-avatar">
+                                {{ (demandeSelectionnee.prenom || "?").charAt(0) }}{{ (demandeSelectionnee.nom || "").charAt(0) }}
+                            </div>
+
+                            <div class="recap-texte">
+                                <strong>{{ demandeSelectionnee.prenom }} {{ demandeSelectionnee.nom }}</strong>
+                                <span>
+                                    {{ demandeSelectionnee.type_document }} · {{ demandeSelectionnee.formation }}
+                                </span>
+                            </div>
+                        </div>
 
                         <template v-if="statutTraitement === 'valide'">
-                            <label>Numéro du diplôme ou de l'attestation</label>
-                            <input v-model="form.numero_document" type="text">
+                            <div class="champ">
+                                <label>Numéro du diplôme ou de l'attestation</label>
+                                <input v-model="form.numero_document" type="text">
+                            </div>
 
-                            <label>Date de délivrance</label>
-                            <input v-model="form.date_delivrance" type="date">
+                            <div class="champ">
+                                <label>Date de délivrance</label>
+                                <input v-model="form.date_delivrance" type="date">
+                            </div>
 
-                            <label>Document officiel PDF (facultatif)</label>
-                            <input
-                                type="file"
-                                accept="application/pdf"
-                                @change="selectionnerFichier"
-                            >
-
-                            <small>
+                            <p class="note">
                                 Ces champs sont préremplis. Il suffit de cliquer sur Confirmer :
-                                le document PDF sera généré automatiquement.
-                                Vous pouvez aussi ajouter votre propre PDF (maximum 10 Mo).
-                            </small>
+                                le document PDF officiel sera généré automatiquement.
+                            </p>
                         </template>
 
                         <template v-else>
-                            <label>Motif du refus *</label>
-                            <textarea
-                                v-model="form.motif_refus"
-                                rows="4"
-                                placeholder="Indiquez le motif du refus..."
-                            ></textarea>
+                            <div class="champ">
+                                <label>Motif du refus *</label>
+                                <textarea
+                                    v-model="form.motif_refus"
+                                    rows="4"
+                                    placeholder="Indiquez le motif du refus..."
+                                ></textarea>
+                            </div>
                         </template>
 
                         <p v-if="erreurTraitement" class="message-erreur">
                             {{ erreurTraitement }}
                         </p>
 
-                        <div class="dip-footer">
-                            <button type="button" class="btn-annuler" @click="fermerModal">
-                                Annuler
-                            </button>
-
-                            <button
-                                type="button"
-                                :class="statutTraitement === 'valide' ? 'btn-valider' : 'btn-refuser'"
-                                @click="traiterDemande"
-                                :disabled="traitement"
-                            >
-                                {{ traitement ? "Enregistrement..." : "Confirmer" }}
-                            </button>
-                        </div>
                     </div>
+
+                    <div class="dip-footer">
+                        <button type="button" class="btn-annuler" @click="fermerModal">
+                            Annuler
+                        </button>
+
+                        <button
+                            type="button"
+                            :class="statutTraitement === 'valide' ? 'btn-valider' : 'btn-refuser'"
+                            @click="traiterDemande"
+                            :disabled="traitement"
+                        >
+                            {{ traitement ? "Enregistrement..." : "Confirmer" }}
+                        </button>
+                    </div>
+
                 </div>
             </div>
+
         </Teleport>
     </div>
 </template>
@@ -368,28 +486,7 @@ const ouvrirTraitement = (demande, statut) => {
     form.fichier_pdf = null;
 };
 
-const selectionnerFichier = (event) => {
-    const fichier = event.target.files[0];
 
-    if (!fichier) return;
-
-    if (fichier.type !== "application/pdf") {
-        erreurTraitement.value = "Veuillez sélectionner un fichier PDF.";
-        event.target.value = "";
-        form.fichier_pdf = null;
-        return;
-    }
-
-    if (fichier.size > 10 * 1024 * 1024) {
-        erreurTraitement.value = "Le fichier ne doit pas dépasser 10 Mo.";
-        event.target.value = "";
-        form.fichier_pdf = null;
-        return;
-    }
-
-    erreurTraitement.value = "";
-    form.fichier_pdf = fichier;
-};
 
 const traiterDemande = async () => {
     erreurTraitement.value = "";
@@ -498,9 +595,28 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.diplomes-container {
-    padding: 25px;
+/* =====================================
+   CONTENEUR PRINCIPAL
+===================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
+
+.diplomes-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 25px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   EN-TÊTE
+===================================== */
 
 .page-header {
     display: flex;
@@ -508,11 +624,13 @@ onMounted(() => {
     align-items: center;
     gap: 15px;
     margin-bottom: 25px;
+    min-width: 0;
 }
 
 .page-header h1 {
     color: #3B5998;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
 .page-header p {
@@ -525,6 +643,7 @@ button {
     border-radius: 6px;
     cursor: pointer;
     font-size: 13px;
+    max-width: 100%;
 }
 
 button:disabled {
@@ -536,16 +655,24 @@ button:disabled {
     background: #3B5998;
     color: white;
     padding: 11px 18px;
+    flex-shrink: 0;
 }
+
+/* =====================================
+   STATISTIQUES
+===================================== */
 
 .stats-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
     margin-bottom: 25px;
+    width: 100%;
+    min-width: 0;
 }
 
 .stat-card {
+    min-width: 0;
     background: white;
     padding: 20px;
     border-radius: 10px;
@@ -554,6 +681,7 @@ button:disabled {
 
 .stat-card span {
     color: #777;
+    overflow-wrap: anywhere;
 }
 
 .stat-card h2 {
@@ -573,39 +701,133 @@ button:disabled {
     color: #d32f2f;
 }
 
+/* =====================================
+   MESSAGES
+===================================== */
+
+.message {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+.message-erreur {
+    color: #d32f2f;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.message-succes {
+    color: #2E7D32;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   TABLEAU
+===================================== */
+
 .table-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     background: white;
     padding: 20px;
     border-radius: 10px;
     overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
 }
 
 .table-container h2 {
-    margin-bottom: 20px;
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 700;
     color: #333;
 }
 
-table {
+.table-container table {
     width: 100%;
+    min-width: 0;
+    table-layout: auto;
     border-collapse: collapse;
-    min-width: 950px;
 }
 
-th, td {
-    padding: 13px;
+.table-container th,
+.table-container td {
+    padding: 12px 8px;
     text-align: left;
     border-bottom: 1px solid #eee;
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
-th {
+.table-container th {
     background: #f5f7fb;
     color: #3B5998;
+    font-size: 12.5px;
+    font-weight: 700;
 }
 
+.table-container td {
+    color: #444;
+}
+
+/* N° : colonne étroite */
+
+.table-container th:nth-child(1),
+.table-container td:nth-child(1) {
+    width: 36px;
+    padding-left: 12px;
+    padding-right: 4px;
+}
+
+/* Formation : peut passer à la ligne entre les mots */
+
+.table-container td:nth-child(4) {
+    white-space: normal;
+    min-width: 110px;
+}
+
+/* Actions : 2 boutons par ligne, jamais coupés */
+
+.table-container th:last-child,
+.table-container td:last-child {
+    width: 210px;
+    padding-right: 12px;
+}
+
+.table-container td:last-child {
+    overflow: visible;
+}
+
+.table-container tbody tr {
+    transition: background 0.2s;
+}
+
+.table-container tbody tr:hover {
+    background: #f9fbfe;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =====================================
+   BADGES DE STATUT
+===================================== */
+
 .badge-statut {
-    padding: 6px 10px;
+    display: inline-block;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .badge-statut.en_attente {
@@ -628,10 +850,31 @@ th {
     color: #1e40af;
 }
 
+/* =====================================
+   ACTIONS
+===================================== */
+
 .actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 98px);
     gap: 6px;
-    flex-wrap: wrap;
+}
+
+.actions button {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.3;
+    transition: 0.25s ease;
+}
+
+.actions button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
 .btn-voir {
@@ -654,152 +897,514 @@ th {
     color: white;
 }
 
-.message {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-}
-
-.message-erreur {
-    color: #d32f2f;
-    margin: 12px 0;
-}
-
-.message-succes {
-    color: #2E7D32;
-    margin: 12px 0;
-}
+/* =====================================
+   MODALE
+===================================== */
 
 .dip-overlay {
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
+    inset: 0 !important;
+
+    width: 100% !important;
     height: 100vh !important;
-    background: rgba(0, 0, 0, 0.65);
+    height: 100dvh !important;
+
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(3px);
+
     display: flex !important;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
     z-index: 2147483647 !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
 .dip-modal {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
     visibility: visible !important;
     opacity: 1 !important;
-    background: white;
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 25px;
-    border-radius: 12px;
+
     position: relative;
-    box-shadow: 0 10px 40px #00000030;
+    flex-shrink: 0;
+
+    width: 100%;
+    max-width: 680px;
+    min-width: 0;
+    max-height: calc(100dvh - 40px);
+
+    padding: 0;
+    overflow: hidden;
+
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+
+    animation: modalIn 0.25s ease;
 }
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* En-tête */
 
 .dip-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    gap: 14px;
+
+    margin: 0;
+    padding: 20px 26px;
+
+    background: linear-gradient(135deg, #3B5998, #2d4579);
+    color: #ffffff;
+}
+
+.dip-header.entete-valide {
+    background: linear-gradient(135deg, #2E7D32, #1f5c23);
+}
+
+.dip-header.entete-refus {
+    background: linear-gradient(135deg, #d32f2f, #a82424);
+}
+
+.dip-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.dip-avatar {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .dip-header h2 {
-    color: #3B5998;
-    font-size: 20px;
-}
-
-.btn-fermer {
-    background: #f1f1f1;
-    font-size: 22px;
-    padding: 3px 10px;
-}
-
-.details-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.details-grid p {
-    color: #555;
+    margin: 0;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 
-.details-grid strong {
-    color: #333;
+.dip-header p {
+    margin: 3px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
 }
+
+.btn-fermer {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    transition: 0.2s ease;
+}
+
+.btn-fermer:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Corps (défile si le contenu est long) */
+
+.dip-body {
+    flex: 1;
+    min-height: 0;
+    padding: 22px 26px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   DÉTAILS
+===================================== */
+
+.detail-section {
+    margin-bottom: 22px;
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.detail-title {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eef2f8;
+
+    color: #3B5998;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.detail-item {
+    min-width: 0;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px solid #edf1f7;
+    border-radius: 10px;
+}
+
+.detail-item.full {
+    grid-column: 1 / -1;
+}
+
+.detail-item span {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a94a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.detail-item strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.detail-item .badge-statut {
+    display: inline-block;
+    margin: 0;
+    color: inherit;
+    font-size: 12px;
+}
+
+.detail-item .badge-statut.en_attente {
+    color: #856404;
+}
+
+.detail-item .badge-statut.valide {
+    color: #155724;
+}
+
+.detail-item .badge-statut.refuse {
+    color: #721c24;
+}
+
+.detail-item .badge-statut.retire {
+    color: #1e40af;
+}
+
+.detail-refus {
+    background: #fff5f5;
+    border-color: #f6caca;
+}
+
+.detail-refus strong {
+    color: #b42323;
+}
+
+/* =====================================
+   FORMULAIRE (VALIDER / REFUSER)
+===================================== */
 
 .formulaire {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-}
-
-.formulaire label {
-    font-weight: 600;
-    color: #333;
-}
-
-.formulaire input,
-.formulaire textarea {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-family: inherit;
-}
-
-.formulaire small {
-    color: #777;
+    gap: 16px;
 }
 
 .recap {
-    background: #f0f5ff;
-    color: #3B5998;
-    padding: 10px 12px;
-    border-radius: 6px;
-    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+
+    background: #f4f7fd;
+    border: 1px solid #dfe7f5;
+    border-radius: 12px;
 }
+
+.recap-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #3B5998;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.recap-texte {
+    min-width: 0;
+}
+
+.recap-texte strong {
+    display: block;
+    color: #1e293b;
+    font-size: 14.5px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.recap-texte span {
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.champ label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.champ input,
+.champ textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 11px 13px;
+
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #d6dde8;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.champ textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+    border-color: #3B5998;
+    box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.14);
+}
+
+.note {
+    margin: 0;
+    padding: 11px 14px;
+
+    background: #eef7ef;
+    border-left: 4px solid #2E7D32;
+    border-radius: 8px;
+
+    color: #355c39;
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.dip-body .message-erreur {
+    margin: 0;
+    padding: 11px 14px;
+
+    background: #fdecec;
+    border-left: 4px solid #d32f2f;
+    border-radius: 8px;
+
+    color: #b42323;
+    font-size: 13px;
+}
+
+/* =====================================
+   PIED DE MODALE
+===================================== */
 
 .dip-footer {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 20px;
+
+    width: 100%;
+    margin: 0;
+    padding: 15px 26px;
+
+    background: #f8fafc;
+    border-top: 1px solid #e8edf4;
+}
+
+.dip-footer button {
+    padding: 10px 24px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
 }
 
 .btn-annuler {
-    background: #eee;
-    color: #333;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #d6dde8;
+}
+
+.btn-annuler:hover {
+    background: #eef1f6;
+}
+
+.dip-footer .btn-valider:hover:not(:disabled) {
+    background: #256629;
+}
+
+.dip-footer .btn-refuser:hover:not(:disabled) {
+    background: #b32626;
+}
+
+@media (max-width: 560px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dip-header {
+        padding: 16px 18px;
+    }
+
+    .dip-body {
+        padding: 18px;
+    }
+
+    .dip-footer {
+        padding: 13px 18px;
+    }
+}
+
+/* =====================================
+   TABLETTES
+===================================== */
+
+@media (max-width: 1000px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .table-container table {
+        min-width: 860px;
+    }
 }
 
 @media (max-width: 768px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .page-header {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .details-grid {
-        grid-template-columns: 1fr;
+    .diplomes-container {
+        padding: 20px;
+    }
+
+    .table-container {
+        padding: 15px;
     }
 }
 
+/* =====================================
+   MOBILES
+===================================== */
+
 @media (max-width: 450px) {
+    .diplomes-container {
+        padding: 12px;
+    }
+
     .stats-container {
         grid-template-columns: 1fr;
     }
 
-    .diplomes-container {
+    .stat-card {
+        padding: 16px;
+    }
+
+    .table-container {
         padding: 12px;
+    }
+
+    .dip-overlay {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .dip-modal {
+        max-height: calc(100dvh - 20px);
+    }
+
+    .dip-header h2 {
+        font-size: 16px;
+    }
+
+    .dip-footer {
+        flex-direction: column;
+    }
+
+    .dip-footer button {
+        width: 100%;
     }
 }
 </style>
