@@ -37,7 +37,7 @@ import Register from "../views/auth/Register.vue";
 
 import Notifications from "../views/dashboard/Notifications.vue";
 import Dashboard from "../views/dashboard/DashboardAdmin.vue";
-import Statistiques from "../views/dashboard/Admin/Statistiques.vue";
+import Statistiques from "../views/dashboard/Admin/Statistiques/ListeStatistiques.vue";
 import ProfilAdmin from "../views/dashboard/Admin/Profil.vue";
 
 // =========================
@@ -336,14 +336,27 @@ const routes = [
             },
 
             // =========================
-            // STATISTIQUES
+            // GALERIE
             // =========================
 
             {
-                path: "statistiques",
-                name: "statistiques",
-                component: Statistiques
+                path: "galerie",
+                name: "galerie-admin",
+                component: () =>
+                    import(
+                        "../views/dashboard/Admin/galeries/ListeGalerie.vue"
+                    )
             },
+
+            // =========================
+            // STATISTIQUES
+            // =========================
+
+                  {
+          path: "statistiques",
+          name: "statistiques",
+          component: Statistiques
+      },
 
             // =========================
             // NOTIFICATIONS
@@ -353,7 +366,21 @@ const routes = [
                 path: "notifications",
                 name: "notifications-admin",
                 component: Notifications
-            }
+            },
+
+
+            // =========================
+// UTILISATEURS
+// =========================
+
+{
+    path: "users",
+    name: "liste-users",
+    component: () =>
+        import(
+            "../views/dashboard/Admin/users/ListeUsers.vue"
+        )
+}
 
         ]
     },

@@ -424,163 +424,60 @@ Respect
             Des résultats au service de la communauté
         </h2>
 
-
         <!-- Statistiques générales -->
 
         <div class="impact-cards">
 
-
             <div class="impact-card">
-
                 <i class="fa-solid fa-users"></i>
-
-                <strong>
-                    9 839+
-                </strong>
-
-                <p>
-                    Personnes formées depuis 2014
-                </p>
-
+                <strong>{{ formaterNombre(impact.total) }}+</strong>
+                <p>Personnes formées depuis 2014</p>
             </div>
 
-
-
             <div class="impact-card">
-
                 <i class="fa-solid fa-person-dress"></i>
-
-                <strong>
-                    6 083
-                </strong>
-
+                <strong>{{ formaterNombre(impact.femmes) }}</strong>
                 <p>
                     Femmes formées
                     <br>
-                    (62%)
+                    ({{ impact.pourcentage_femmes }}%)
                 </p>
-
             </div>
 
-
-
             <div class="impact-card">
-
                 <i class="fa-solid fa-person"></i>
-
-                <strong>
-                    3 756
-                </strong>
-
+                <strong>{{ formaterNombre(impact.hommes) }}</strong>
                 <p>
                     Hommes formés
                     <br>
-                    (38%)
+                    ({{ impact.pourcentage_hommes }}%)
                 </p>
-
             </div>
 
-
         </div>
-
-
-
 
         <!-- Evolution annuelle -->
 
         <div class="annual-impact">
 
-
             <h3>
                 Évolution des formations depuis 2014
             </h3>
 
-
             <div class="years">
 
-
-                <div>
-                    <strong>2014</strong>
-                    <p>Début des activités</p>
+                <div v-for="annee in impact.annees" :key="annee.annee">
+                    <strong>{{ annee.annee }}</strong>
+                    <p>{{ texteAnnee(annee) }}</p>
                 </div>
-
-
-                <div>
-                    <strong>2015</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2016</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2017</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2018</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2019</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2020</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2021</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2022</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2023</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2024</strong>
-                    <p>XXX personnes</p>
-                </div>
-
-
-                <div>
-                    <strong>2025</strong>
-                    <p>XXX personnes</p>
-                </div>
-
 
             </div>
 
-
         </div>
-
 
     </div>
 
 </section>
-
 
 
 
@@ -623,16 +520,50 @@ Supérieur, de la Recherche et de l’Innovation du Sénégal.
 
 </template>
 
-
-
 <script setup>
+import { ref, onMounted } from "vue";
+import api from "@/api/api";
 
+const impact = ref({
+    total: 0,
+    femmes: 0,
+    hommes: 0,
+    pourcentage_femmes: 0,
+    pourcentage_hommes: 0,
+    annees: []
+});
+
+// 9839 devient "9 839"
+const formaterNombre = (nombre) => {
+    return Number(nombre || 0).toLocaleString("fr-FR");
+};
+
+// Texte sous chaque année
+const texteAnnee = (annee) => {
+    if (annee.libelle) return annee.libelle;
+
+    if (annee.nombre_personnes !== null && annee.nombre_personnes !== undefined) {
+        return `${formaterNombre(annee.nombre_personnes)} personnes`;
+    }
+
+    return "Données à venir";
+};
+
+const chargerImpact = async () => {
+    try {
+        const reponse = await api.get("/auth/impact");
+        console.log("IMPACT REÇU :", reponse.data);
+        impact.value = reponse.data;
+    } catch (error) {
+        console.error("Erreur chargement impact :", error);
+    }
+};
+
+onMounted(() => {
+    console.log("PAGE CENTRE CHARGÉE");
+    chargerImpact();
+});
 </script>
-
-
-
-
-
 
 <style scoped>
 
@@ -646,7 +577,7 @@ background:white;
 
 
 .container{
-   
+
 
 width:90%;
 

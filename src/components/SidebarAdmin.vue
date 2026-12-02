@@ -111,7 +111,17 @@
                     Actualités
                 </RouterLink>
             </li>
-
+            <!-- GALERIE -->
+            <li>
+                <RouterLink
+                    to="/dashboard/galerie"
+                    class="menu-link"
+                    active-class="active-menu"
+                >
+                    <i class="fas fa-images"></i>
+                    Galeries
+                </RouterLink>
+            </li>
 
 <!-- NOTIFICATIONS -->
             <li>

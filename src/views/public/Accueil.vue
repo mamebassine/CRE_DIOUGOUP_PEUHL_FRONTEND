@@ -312,6 +312,9 @@
 
  <!-- ================= ACTUALITES ================= -->
 
+
+<!-- ================= ACTUALITES DYNAMIQUES ================= -->
+
 <section class="section light">
 
     <div class="content">
@@ -320,73 +323,92 @@
             Actualités
         </h2>
 
-        <div class="cards three">
+        <p class="actualites-intro">
+            Découvrez les dernières nouvelles et activités
+            du Centre de Recherche et d'Essais de Diougoup Peuhl.
+        </p>
 
-            <router-link to="/actualites" class="card news-card">
+        <!-- Chargement -->
+        <div v-if="chargementActualites" class="actualites-etat">
+            Chargement des actualités...
+        </div>
 
-                <img src="@/assets/images/cafe.jpeg" alt="Formation">
+        <!-- Erreur -->
+        <div v-else-if="erreurActualites" class="actualites-etat">
+            {{ erreurActualites }}
+        </div>
 
+        <!-- Aucune actualité -->
+        <div
+            v-else-if="actualitesAccueil.length === 0"
+            class="actualites-etat"
+        >
+            Aucune actualité disponible pour le moment.
+        </div>
+
+        <!-- Cartes dynamiques -->
+        <div v-else class="cards three">
+
+            <RouterLink
+                v-for="actualite in actualitesAccueil"
+                :key="actualite.id"
+                to="/actualites"
+                class="card news-card"
+            >
+
+                <!-- Image -->
+                <img
+                    v-if="actualite.image"
+                    :src="urlImageActualite(actualite.image)"
+                    :alt="actualite.titre"
+                    @error="imageErreur"
+                >
+
+                <div v-else class="news-image-placeholder">
+                    <i class="fa-solid fa-newspaper"></i>
+                </div>
+
+                <!-- Contenu -->
                 <div class="news-content">
 
-                    <span>Formation</span>
+                    <span>
+                        {{ formaterDateActualite(actualite.date_publication) }}
+                    </span>
 
                     <h4>
-                        Nouvelle session de formation
+                        {{ actualite.titre }}
                     </h4>
 
                     <p>
-                        Les inscriptions sont ouvertes pour les nouvelles formations du CRE.
+                        {{ actualite.resume }}
                     </p>
+
+                    <span class="news-read">
+                        Lire plus →
+                    </span>
 
                 </div>
 
-            </router-link>
+            </RouterLink>
 
-            <router-link to="/actualites" class="card news-card">
+        </div>
 
-                <img src="@/assets/images/tomate.jpeg" alt="Agriculture">
+        <!-- Voir toutes les actualités -->
+        <div class="actualites-button">
 
-                <div class="news-content">
-
-                    <span>Agriculture</span>
-
-                    <h4>
-                        Recherche et expérimentation
-                    </h4>
-
-                    <p>
-                        Découvrez les nouvelles expérimentations agricoles du centre.
-                    </p>
-
-                </div>
-
-            </router-link>
-
-            <router-link to="/actualites" class="card news-card">
-
-                <img src="@/assets/images/dev web.jpg" alt="Développement Web">
-
-                <div class="news-content">
-
-                    <span>Numérique</span>
-
-                    <h4>
-                        Développement Web
-                    </h4>
-
-                    <p>
-                        Les apprenants réalisent des projets web modernes et innovants.
-                    </p>
-
-                </div>
-
-            </router-link>
+            <RouterLink
+                to="/actualites"
+                class="home-btn-formation"
+            >
+                Voir toutes les actualités →
+            </RouterLink>
 
         </div>
 
     </div>
 
 </section>
+
 
 
 
@@ -398,40 +420,22 @@
     <div class="content">
 
         <h2>
-            Nos statistiques
+            Le centre en chiffres
         </h2>
 
         <div class="cards four">
 
-            <div class="card stat-card">
+            <div
+                v-for="stat in statistiques"
+                :key="stat.cle"
+                class="card stat-card"
+            >
 
-                <h3 class="counter" data-target="250">0</h3>
+                <h3 class="counter">
+                    {{ valeursAffichees[stat.cle] ?? 0 }}
+                </h3>
 
-                <p>Apprenants</p>
-
-            </div>
-
-            <div class="card stat-card">
-
-                <h3 class="counter" data-target="15">0</h3>
-
-                <p>Formateurs</p>
-
-            </div>
-
-            <div class="card stat-card">
-
-                <h3 class="counter" data-target="20">0</h3>
-
-                <p>Modules</p>
-
-            </div>
-
-            <div class="card stat-card">
-
-                <h3 class="counter" data-target="10">0</h3>
-
-                <p>Partenaires</p>
+                <p>{{ stat.libelle }}</p>
 
             </div>
 
@@ -444,7 +448,7 @@
 
 
 
-    
+
     <!-- ================= INSCRIPTION ================= -->
 
     <section class="join">
@@ -482,6 +486,7 @@
 import { ref, onMounted } from "vue";
 import { RouterLink } from "vue-router";
 import { getFormations } from "@/services/formationService";
+import api from "@/api/api";
 
 
 // ================= FORMATIONS =================
@@ -544,54 +549,156 @@ const chargerFormations = async () => {
 };
 
 
-// ================= STATISTIQUES =================
 
-const chargerCompteurs = () => {
+  // ================= STATISTIQUES =================
 
-    const counters = document.querySelectorAll(".counter");
+const statistiques = ref([]);
+const valeursAffichees = ref({});
 
-    counters.forEach(counter => {
+// Animation : le chiffre monte jusqu'à sa valeur
+const animerCompteurs = () => {
 
-        const target = Number(counter.dataset.target);
+    statistiques.value.forEach((stat) => {
 
-        let value = 0;
+        const cible = Number(stat.valeur) || 0;
 
-        const step = Math.ceil(target / 80);
+        let valeur = 0;
 
-        const update = () => {
+        const pas = Math.max(1, Math.ceil(cible / 60));
 
-            value += step;
+        const avancer = () => {
 
-            if (value >= target) {
+            valeur += pas;
 
-                counter.textContent = target + "+";
+            if (valeur >= cible) {
+
+                valeursAffichees.value[stat.cle] = cible;
 
             } else {
 
-                counter.textContent = value;
+                valeursAffichees.value[stat.cle] = valeur;
 
-                requestAnimationFrame(update);
+                requestAnimationFrame(avancer);
 
             }
 
         };
 
-        update();
+        avancer();
 
     });
 
 };
 
+const chargerStatistiques = async () => {
+
+    try {
+
+        const reponse = await api.get("/auth/statistiques-site");
+
+        statistiques.value = reponse.data;
+
+        animerCompteurs();
+
+    } catch (error) {
+
+        console.error("Erreur chargement statistiques :", error);
+
+    }
+
+};
 
 // ================= INITIALISATION =================
-
 onMounted(() => {
 
     chargerFormations();
 
-    chargerCompteurs();
+    chargerStatistiques();
+
+    chargerActualitesAccueil();
 
 });
+
+
+// ================= ACTUALITES =================
+
+const actualitesAccueil = ref([]);
+
+const chargementActualites = ref(false);
+
+const erreurActualites = ref("");
+
+const URL_STOCKAGE = "http://127.0.0.1:8000/storage/";
+
+const MOIS_ACTUALITES = [
+    "Janvier", "Février", "Mars", "Avril",
+    "Mai", "Juin", "Juillet", "Août",
+    "Septembre", "Octobre", "Novembre", "Décembre"
+];
+
+// Charger les actualités publiées
+const chargerActualitesAccueil = async () => {
+
+    chargementActualites.value = true;
+    erreurActualites.value = "";
+
+    try {
+
+        const reponse = await api.get("/auth/actualites");
+
+        const donnees = reponse.data.data || [];
+
+        // Trier les actualités de la plus récente à la plus ancienne
+        const actualitesTriees = [...donnees].sort((a, b) => {
+
+            return new Date(b.date_publication) -
+                   new Date(a.date_publication);
+
+        });
+
+        // Afficher seulement les 3 dernières
+        actualitesAccueil.value = actualitesTriees.slice(0, 3);
+
+    } catch (error) {
+
+        console.error("Erreur chargement actualités :", error);
+
+        erreurActualites.value =
+            "Impossible de charger les actualités.";
+
+    } finally {
+
+        chargementActualites.value = false;
+
+    }
+
+};
+
+
+// Construire l'URL de l'image
+const urlImageActualite = (image) => {
+
+    if (!image) return "";
+
+    return /^https?:\/\//.test(image)
+        ? image
+        : URL_STOCKAGE + image.replace(/^\/+/, "");
+
+};
+
+
+// Formater la date
+const formaterDateActualite = (date) => {
+
+    if (!date) return "";
+
+    const [annee, mois, jour] = String(date)
+        .slice(0, 10)
+        .split("-");
+
+    return `${Number(jour)} ${MOIS_ACTUALITES[Number(mois) - 1]} ${annee}`;
+
+};
 
 </script>
 
@@ -648,7 +755,7 @@ onMounted(() => {
 
 
 
-  
+
 /****************************************
 HERO tu m'a fatiguuer heeeeeeeee
 ****************************************/
@@ -932,7 +1039,7 @@ HERO tu m'a fatiguuer heeeeeeeee
 
 }
 
-  
+
 
 
 
@@ -943,7 +1050,7 @@ HERO tu m'a fatiguuer heeeeeeeee
 
  /*************
  Historique
- *****************/ 
+ *****************/
 
 .about-home{
 
@@ -1365,7 +1472,7 @@ HERO tu m'a fatiguuer heeeeeeeee
 
     display: -webkit-box;
 
-    -webkit-line-clamp: 2;
+    /* -webkit-line-clamp: 2; */
 
     -webkit-box-orient: vertical;
 
@@ -1651,7 +1758,7 @@ HERO tu m'a fatiguuer heeeeeeeee
   }
 
   /********
-  
+
   les cartes sont pour actu et  stati
   ********/
 
@@ -1713,136 +1820,202 @@ HERO tu m'a fatiguuer heeeeeeeee
 
   }
 
-/****************************************
- actualites
-****************************************/
+
+
 
 /****************************************
-ACTUALITES
+              ACTUALITÉS
 ****************************************/
 
-.news-card{
-
-    overflow:hidden;
-
-    padding:0;
-
-    text-decoration:none;
-
-    color:inherit;
-
-    cursor:pointer;
-
-    position:relative;
-
+/* Introduction */
+.actualites-intro {
+    text-align: center;
+    color: #64748b;
+    margin: -25px auto 40px;
+    max-width: 750px;
+    line-height: 1.8;
+    font-size: 15px;
 }
 
-.news-card img{
-
-    width:100%;
-
-    height:220px;
-
-    object-fit:cover;
-
-    transition:.6s;
-
+/* États : chargement, erreur et absence de données */
+.actualites-etat {
+    text-align: center;
+    padding: 45px 15px;
+    color: #64748b;
+    font-size: 16px;
 }
 
-.news-content{
-
-    padding:25px;
-
+/* Carte actualité */
+.news-card {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 16px;
+    background: #ffffff;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.news-content span{
-
-    font-weight:600;
-
-    display:inline-block;
-
-    background: #2E7D32;
-
-    color:#fff;
-
-    padding:14px 10px;
-
-    border-radius:15px;
-
-    font-size:13px;
-
-    margin-bottom:15px;
-
+/* Image */
+.news-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
 }
 
-.news-content h4{
-
-    color:var(--primary);
-
-    font-weight:800;
-
+/* Image de remplacement si aucune image */
+.news-image-placeholder {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf3fc;
+    color: #3B5998;
+    font-size: 55px;
 }
 
-.news-content p{
-
-    margin-top:15px;
-
-    color:#555;
-
+/* Contenu de la carte */
+.news-content {
+    padding: 22px 25px 25px;
 }
 
-.news-card:hover{
-
-    transform:translateY(-12px);
-
-    box-shadow:0 20px 45px rgba(59,89,152,.25);
-
+/* Date de publication */
+.news-content span {
+    display: inline-block;
+    background: rgba(46, 125, 50, 0.10);
+    color: #2E7D32;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
 }
 
-.news-card:hover img{
-
-    transform:scale(1.12);
-
+/* Titre */
+.news-content h4 {
+    color: #3B5998;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0;
 }
 
-.news-card::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:-120%;
-
-    left:-40%;
-
-    width:50%;
-
-    height:300%;
-
-    background:rgba(255,255,255,.35);
-
-    transform:rotate(25deg);
-
-    animation:shine 4s infinite;
-
+/* Résumé */
+.news-content p {
+    margin-top: 12px;
+    margin-bottom: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-@keyframes shine{
+/* Lien lire la suite */
+.news-read {
+    display: inline-block;
+    margin-top: 18px;
+    color: #3B5998 !important;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
 
-    0%{
+.news-read:hover {
+    color: #2E7D32 !important;
+}
 
-        left:-60%;
+/* Effet au survol */
+.news-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(59, 89, 152, 0.18);
+}
 
+.news-card:hover img {
+    transform: scale(1.06);
+}
+
+/* Bouton toutes les actualités */
+.actualites-button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Animation lumineuse discrète */
+.news-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.news-card:hover::before {
+    left: 150%;
+}
+
+/****************************************
+          RESPONSIVE MOBILE
+****************************************/
+
+@media (max-width: 768px) {
+    .actualites-intro {
+        margin: -10px auto 30px;
+        padding: 0 15px;
+        font-size: 14px;
     }
 
-    100%{
-
-        left:160%;
-
+    .news-card img,
+    .news-image-placeholder {
+        height: 200px;
     }
 
+    .news-content {
+        padding: 18px;
+    }
+
+    .news-content h4 {
+        font-size: 16px;
+    }
+
+    .news-content p {
+        font-size: 13px;
+    }
+
+    .actualites-button {
+        margin-top: 30px;
+    }
 }
 
+@media (max-width: 480px) {
+    .news-card img,
+    .news-image-placeholder {
+        height: 180px;
+    }
+
+    .news-content {
+        padding: 15px;
+    }
+
+    .news-content h4 {
+        font-size: 15px;
+    }
+}
 
 
 
