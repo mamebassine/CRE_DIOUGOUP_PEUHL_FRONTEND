@@ -16,6 +16,41 @@ import {
 import { useFormationStore } from "../../stores/formation";
 
 
+// Horaires du centre (valeur enregistrée dans la base : "value")
+// IMPORTANT : cette liste doit être identique dans InscriptionFormation.vue
+// (inscription publique) et FormInscription.vue (modification).
+const HORAIRES = [
+
+    {
+        value: "10H-11H",
+        periode: "Matin",
+        heure: "10H à 11H",
+        jours: "Lundi, Mardi, Jeudi et Vendredi",
+        autreJour: "Mercredi",
+        autreTexte: "Révision / Retapage"
+    },
+
+    {
+        value: "11H-13H",
+        periode: "Matin",
+        heure: "11H à 13H",
+        jours: "Lundi, Mardi, Jeudi et Vendredi",
+        autreJour: "Mercredi",
+        autreTexte: "Révision / Retapage"
+    },
+
+    {
+        value: "15H-17H",
+        periode: "Après-midi",
+        heure: "15H à 17H",
+        jours: "Lundi, Mardi, Mercredi et Jeudi",
+        autreJour: "Vendredi",
+        autreTexte: "Pas de cours"
+    }
+
+];
+
+
 const router = useRouter();
 
 const route = useRoute();
@@ -1139,116 +1174,39 @@ async function envoyer() {
 
                 <div class="horaires-container">
 
+                    <!-- Les horaires viennent de la liste HORAIRES (en haut du script) -->
 
-                    <!-- MATIN : 09H À 11H -->
-
-                    <label class="horaire-card">
+                    <label
+                        v-for="h in HORAIRES"
+                        :key="h.value"
+                        class="horaire-card"
+                    >
 
                         <input
                             type="radio"
                             v-model="form.horaire"
-                            value="Matin - 09h à 11h"
+                            :value="h.value"
                             required
                         >
 
                         <div class="horaire-content">
 
                             <h3>
-                                Matin
+                                {{ h.periode }}
                             </h3>
 
                             <strong>
-                                09h à 11h
+                                {{ h.heure }}
                             </strong>
 
                             <p>
-                                Lundi et Mardi :
+                                {{ h.jours }} :
                                 <b>Cours</b>
                             </p>
 
                             <p>
-                                Mercredi :
-                                <b>Révision / Retapage</b>
-                            </p>
-
-                            <p>
-                                Jeudi et Vendredi :
-                                <b>Cours</b>
-                            </p>
-
-                        </div>
-
-                    </label>
-
-
-                    <!-- 11H À 13H -->
-
-                    <label class="horaire-card">
-
-                        <input
-                            type="radio"
-                            v-model="form.horaire"
-                            value="Après 09h - 11h à 13h"
-                        >
-
-                        <div class="horaire-content">
-
-                            <h3>
-                                Matin 11h
-                            </h3>
-
-                            <strong>
-                                11h à 13h
-                            </strong>
-
-                            <p>
-                                Lundi et Mardi :
-                                <b>Cours</b>
-                            </p>
-
-                            <p>
-                                Mercredi :
-                                <b>Révision / Retapage</b>
-                            </p>
-
-                            <p>
-                                Jeudi et Vendredi :
-                                <b>Cours</b>
-                            </p>
-
-                        </div>
-
-                    </label>
-
-
-                    <!-- 15H À 17H -->
-
-                    <label class="horaire-card">
-
-                        <input
-                            type="radio"
-                            v-model="form.horaire"
-                            value="Soir - 15h à 17h"
-                        >
-
-                        <div class="horaire-content">
-
-                            <h3>
-                                Soir
-                            </h3>
-
-                            <strong>
-                                15h à 17h
-                            </strong>
-
-                            <p>
-                                Lundi, Mardi, Mercredi et Jeudi :
-                                <b>Cours</b>
-                            </p>
-
-                            <p>
-                                Vendredi :
-                                <b>Pas de cours</b>
+                                {{ h.autreJour }} :
+                                <b>{{ h.autreTexte }}</b>
                             </p>
 
                         </div>

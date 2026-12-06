@@ -14,9 +14,13 @@ const router = useRouter();
 
 const store = useInscriptionStore();
 
-onMounted(() => {
+onMounted(async () => {
 
-    store.fetchInscription(route.params.id);
+    // On vide l'ancienne inscription pour ne pas afficher
+    // les données d'une autre inscription pendant le chargement
+    store.inscription = null;
+
+    await store.fetchInscription(route.params.id);
 
 });
 
@@ -47,6 +51,8 @@ Modifier une inscription
 <FormInscription
 
 v-if="store.inscription"
+
+:key="store.inscription.id"
 
 mode="admin"
 

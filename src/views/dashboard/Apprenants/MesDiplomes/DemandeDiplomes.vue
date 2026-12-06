@@ -1,3 +1,4 @@
+
 <template>
     <div class="page-container">
 
@@ -19,12 +20,10 @@
             {{ erreur }}
         </div>
 
-        <!-- Chargement -->
         <div v-if="chargementInfos" class="loading">
             Chargement de vos informations...
         </div>
 
-        <!-- Les informations n'ont pas pu être chargées -->
         <div v-else-if="chargementEchoue" class="blocage">
             <div class="blocage-icone">⚠️</div>
             <h3>Impossible de charger vos informations</h3>
@@ -32,13 +31,19 @@
                 Vérifiez votre connexion, puis réessayez.
             </p>
 
-            <button type="button" class="submit-btn" @click="chargerInformations">
+            <button
+                type="button"
+                class="submit-btn"
+                @click="chargerInformations"
+            >
                 Réessayer
             </button>
         </div>
 
-        <!-- L'apprenant a déjà une demande -->
-        <div v-else-if="raisonBlocage === 'demande_existante'" class="blocage">
+        <div
+            v-else-if="raisonBlocage === 'demande_existante'"
+            class="blocage"
+        >
             <div class="blocage-icone">📄</div>
             <h3>Vous avez déjà effectué une demande</h3>
             <p>
@@ -48,12 +53,15 @@
                 que vous le souhaitez.
             </p>
 
-            <button type="button" class="submit-btn" @click="voirMesDemandes">
+            <button
+                type="button"
+                class="submit-btn"
+                @click="voirMesDemandes"
+            >
                 Voir mes demandes
             </button>
         </div>
 
-        <!-- La formation n'est pas encore terminée -->
         <div v-else-if="!peutDemander" class="blocage">
             <div class="blocage-icone">⏳</div>
             <h3>Votre formation n'est pas encore terminée</h3>
@@ -63,13 +71,20 @@
                 recevrez alors une notification et un email.
             </p>
 
-            <button type="button" class="submit-btn" @click="voirMesDemandes">
+            <button
+                type="button"
+                class="submit-btn"
+                @click="voirMesDemandes"
+            >
                 Retour à mes diplômes
             </button>
         </div>
 
-        <!-- Formulaire prérempli -->
-        <form v-else @submit.prevent="envoyerDemande" class="form-card">
+        <form
+            v-else
+            @submit.prevent="envoyerDemande"
+            class="form-card"
+        >
 
             <h3>1. Type de document</h3>
 
@@ -89,17 +104,29 @@
 
                 <div class="form-group">
                     <label>Prénom *</label>
-                    <input v-model.trim="form.prenom" type="text" required>
+                    <input
+                        v-model.trim="form.prenom"
+                        type="text"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label>Nom *</label>
-                    <input v-model.trim="form.nom" type="text" required>
+                    <input
+                        v-model.trim="form.nom"
+                        type="text"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label>Date de naissance *</label>
-                    <input v-model="form.date_naissance" type="date" required>
+                    <input
+                        v-model="form.date_naissance"
+                        type="date"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
@@ -114,17 +141,20 @@
 
                 <div class="form-group">
                     <label>Téléphone *</label>
-                    <input v-model.trim="form.telephone" type="tel" required>
+                    <input
+                        v-model.trim="form.telephone"
+                        type="tel"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label>Adresse *</label>
-                    <input v-model.trim="form.adresse" type="text" required>
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Fonction (facultatif)</label>
-                    <input v-model.trim="form.fonction" type="text">
+                    <input
+                        v-model.trim="form.adresse"
+                        type="text"
+                        required
+                    >
                 </div>
 
             </div>
@@ -133,7 +163,6 @@
 
             <div class="form-grid">
 
-                <!-- Formations terminées de l'apprenant -->
                 <div class="form-group">
                     <label>Formation terminée *</label>
 
@@ -142,6 +171,10 @@
                         @change="appliquerFormation"
                         required
                     >
+                        <option value="">
+                            Choisir une formation
+                        </option>
+
                         <option
                             v-for="formation in formations"
                             :key="formation.inscription_id"
@@ -154,6 +187,7 @@
 
                 <div class="form-group">
                     <label>Durée de la formation</label>
+
                     <input
                         v-model.trim="form.duree_formation"
                         type="text"
@@ -161,37 +195,17 @@
                     >
                 </div>
 
-                <!-- <div class="form-group">
-                    <label>Période de formation</label>
-                    <input
-                        v-model.trim="form.periode_formation"
-                        type="text"
-                        placeholder="Exemple : Janvier à Juin 2026"
-                    >
-                </div> -->
-
-
-
                 <div class="form-group">
                     <label>Année académique</label>
+
                     <input
-                        v-model.trim="form.annee_academique"
+                        v-model="form.annee_academique"
                         type="text"
-                        placeholder="Exemple : 2025-2026"
+                        placeholder="Année académique automatique"
+                        readonly
                     >
                 </div>
 
-            </div>
-
-            <h3>4. Informations sur la demande</h3>
-
-            <div class="form-group">
-                <label>Lieu de la demande *</label>
-                <input
-                    v-model.trim="form.lieu_demande"
-                    type="text"
-                    required
-                >
             </div>
 
             <p class="info-text">
@@ -202,6 +216,7 @@
             </p>
 
             <div class="form-actions">
+
                 <button
                     type="button"
                     class="cancel-btn"
@@ -216,8 +231,13 @@
                     class="submit-btn"
                     :disabled="chargement"
                 >
-                    {{ chargement ? "Envoi en cours..." : "Envoyer ma demande" }}
+                    {{
+                        chargement
+                            ? "Envoi en cours..."
+                            : "Envoyer ma demande"
+                    }}
                 </button>
+
             </div>
 
         </form>
@@ -236,14 +256,15 @@ const router = useRouter();
 const chargement = ref(false);
 const chargementInfos = ref(false);
 const chargementEchoue = ref(false);
+
 const message = ref("");
 const erreur = ref("");
 
-// Réponse du back : l'apprenant peut-il faire une demande ?
+// Autorisation de faire une demande
 const peutDemander = ref(false);
 const raisonBlocage = ref(null);
 
-// Formations terminées de l'apprenant
+// Formations terminées
 const formations = ref([]);
 const inscriptionChoisie = ref("");
 
@@ -264,80 +285,107 @@ const form = reactive({
     lieu_demande: "Saint-Louis"
 });
 
-// Remplir formation + durée selon la formation choisie
+// Appliquer les informations de la formation choisie
 const appliquerFormation = () => {
     const choix = formations.value.find(
-        formation => formation.inscription_id === inscriptionChoisie.value
+        formation =>
+            String(formation.inscription_id) ===
+            String(inscriptionChoisie.value)
     );
 
-    if (!choix) return;
+    if (!choix) {
+        form.formation = "";
+        form.duree_formation = "";
+        form.annee_academique = "";
+        return;
+    }
 
     form.formation = choix.formation;
     form.duree_formation = choix.duree || "";
+
+    // Année récupérée depuis le backend.
+    form.annee_academique = choix.annee_academique || "";
 };
 
-// Récupérer les informations de l'apprenant pour préremplir le formulaire
+// Charger les informations de l'apprenant
 const chargerInformations = async () => {
     chargementInfos.value = true;
     chargementEchoue.value = false;
     erreur.value = "";
 
     try {
-        const reponse = await api.get("/auth/diplomes/pre-remplissage");
+        const reponse = await api.get(
+            "/auth/diplomes/pre-remplissage"
+        );
+
         const infos = reponse.data.data || {};
 
-        // Le back indique si l'apprenant peut faire une demande
-        peutDemander.value = infos.peut_faire_demande === true;
-        raisonBlocage.value = infos.raison_blocage || null;
+        peutDemander.value =
+            infos.peut_faire_demande === true;
+
+        raisonBlocage.value =
+            infos.raison_blocage || null;
 
         form.prenom = infos.prenom || "";
         form.nom = infos.nom || "";
+
         form.date_naissance = infos.date_naissance
             ? String(infos.date_naissance).slice(0, 10)
             : "";
+
         form.lieu_naissance = infos.lieu_naissance || "";
         form.telephone = infos.telephone || "";
         form.adresse = infos.adresse || "";
+
         form.fonction = infos.fonction || "";
         form.lieu_demande = "Saint-Louis";
 
         formations.value = infos.formations || [];
 
         if (formations.value.length > 0) {
-            inscriptionChoisie.value = formations.value[0].inscription_id;
+            inscriptionChoisie.value =
+                formations.value[0].inscription_id;
+
             appliquerFormation();
         } else {
             inscriptionChoisie.value = "";
             form.formation = "";
             form.duree_formation = "";
+            form.annee_academique = "";
         }
 
     } catch (error) {
-        console.error("Erreur préremplissage :", error);
+        console.error(
+            "Erreur préremplissage :",
+            error
+        );
 
         chargementEchoue.value = true;
-        erreur.value = "Vos informations n'ont pas pu être chargées.";
+        erreur.value =
+            "Vos informations n'ont pas pu être chargées.";
+
     } finally {
         chargementInfos.value = false;
     }
 };
 
-// Remettre les informations du dossier de l'apprenant
+// Rétablir les informations
 const reinitialiser = async () => {
     form.type_document = "";
     form.periode_formation = "";
-    form.annee_academique = "";
 
     message.value = "";
+    erreur.value = "";
 
     await chargerInformations();
 };
 
+// Aller aux demandes
 const voirMesDemandes = () => {
     router.push("/espace-apprenant/diplomes");
 };
 
-// Envoyer la demande à l'API Laravel
+// Envoyer la demande
 const envoyerDemande = async () => {
     if (chargement.value) return;
 
@@ -351,23 +399,27 @@ const envoyerDemande = async () => {
             form
         );
 
-        message.value = reponse.data.message ||
+        message.value =
+            reponse.data.message ||
             "Votre demande a été envoyée avec succès.";
 
-        // Rediriger vers la liste des demandes après 1,5 seconde
         setTimeout(() => {
             router.push("/espace-apprenant/diplomes");
         }, 1500);
 
     } catch (error) {
-        console.error("Erreur demande diplôme :", error);
+        console.error(
+            "Erreur demande diplôme :",
+            error
+        );
 
         if (error.response?.data?.errors) {
             erreur.value = Object.values(
                 error.response.data.errors
             ).flat().join(" ");
         } else {
-            erreur.value = error.response?.data?.message ||
+            erreur.value =
+                error.response?.data?.message ||
                 "Une erreur est survenue lors de l'envoi.";
         }
 
@@ -376,7 +428,7 @@ const envoyerDemande = async () => {
     }
 };
 
-// Préremplir le formulaire à l'ouverture de la page
+// Chargement à l'ouverture
 onMounted(() => {
     chargerInformations();
 });
@@ -489,6 +541,13 @@ onMounted(() => {
 .form-group select:focus {
     border-color: #3B5998;
     box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.1);
+}
+
+.form-group input[readonly] {
+    background: #f5f7fa;
+    color: #3B5998;
+    font-weight: 600;
+    cursor: not-allowed;
 }
 
 .full-width {

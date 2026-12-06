@@ -1,9 +1,53 @@
 <script setup>
 
-import { ref, onMounted } from "vue";
+import { ref, computed, watch, onMounted } from "vue";
 
 import { useFormationStore } from "../../stores/formation";
 import { useApprenantStore } from "../../stores/apprenant";
+
+
+
+// Horaires du centre (valeur enregistrée dans la base : "value")
+// IMPORTANT : cette liste doit être identique dans InscriptionFormation.vue
+// (inscription publique) et FormInscription.vue (modification).
+const HORAIRES = [
+
+    {
+        value: "10H-11H",
+        periode: "Matin",
+        heure: "10H à 11H",
+        jours: "Lundi, Mardi, Jeudi et Vendredi",
+        autreJour: "Mercredi",
+        autreTexte: "Révision / Retapage"
+    },
+
+    {
+        value: "11H-13H",
+        periode: "Matin",
+        heure: "11H à 13H",
+        jours: "Lundi, Mardi, Jeudi et Vendredi",
+        autreJour: "Mercredi",
+        autreTexte: "Révision / Retapage"
+    },
+
+    {
+        value: "15H-17H",
+        periode: "Après-midi",
+        heure: "15H à 17H",
+        jours: "Lundi, Mardi, Mercredi et Jeudi",
+        autreJour: "Vendredi",
+        autreTexte: "Pas de cours"
+    }
+
+];
+
+function libelleHoraire(valeur) {
+
+    const h = HORAIRES.find(item => item.value === valeur);
+
+    return h ? `${h.periode} - ${h.heure}` : valeur;
+
+}
 
 
 const props = defineProps({
@@ -42,6 +86,71 @@ const form = ref({
 });
 
 
+// ================================
+// HORAIRES
+// ================================
+
+// Liste commune des horaires + l'horaire enregistré s'il n'y figure pas
+// (ancienne valeur écrite autrement), pour qu'il reste sélectionné.
+const horaires = computed(() => {
+
+    const liste = HORAIRES.map(h => ({
+        value: h.value,
+        label: libelleHoraire(h.value)
+    }));
+
+    const actuel = form.value.horaire;
+
+    if (actuel && !liste.some(h => h.value === actuel)) {
+
+        liste.push({ value: actuel, label: actuel });
+
+    }
+
+    return liste;
+
+});
+
+
+// ================================
+// REMPLIR LE FORMULAIRE (MODIFICATION)
+// ================================
+
+function remplirFormulaire(inscription) {
+
+    if (!inscription) return;
+
+    form.value = {
+
+        apprenant_id:
+            inscription.apprenant_id,
+
+        formation_id:
+            inscription.formation_id,
+
+        horaire:
+            inscription.horaire,
+
+        statut:
+            inscription.statut,
+
+        etat_formation:
+            inscription.etat_formation
+
+    };
+
+}
+
+// Remplir tout de suite, sans attendre le chargement des listes
+remplirFormulaire(props.inscription);
+
+// Remplir aussi si l'inscription change après coup
+watch(
+    () => props.inscription,
+    remplirFormulaire
+);
+
+
 onMounted(async () => {
 
     // ================================
@@ -58,34 +167,6 @@ onMounted(async () => {
     if (props.mode === "admin") {
 
         await apprenantStore.fetchApprenants();
-
-    }
-
-
-    // ================================
-    // MODIFICATION
-    // ================================
-
-    if (props.inscription) {
-
-        form.value = {
-
-            apprenant_id:
-                props.inscription.apprenant_id,
-
-            formation_id:
-                props.inscription.formation_id,
-
-            horaire:
-                props.inscription.horaire,
-
-            statut:
-                props.inscription.statut,
-
-            etat_formation:
-                props.inscription.etat_formation
-
-        };
 
     }
 
@@ -240,16 +321,14 @@ function envoyer() {
                     Choisir un horaire
                 </option>
 
-                <option value="Matin - 10h à 11h">
-                    Matin - 10h à 11h
-                </option>
+                <option
+                    v-for="horaire in horaires"
+                    :key="horaire.value"
+                    :value="horaire.value"
+                >
 
-                <option value="Après 10h - 11h à 13h">
-                    Après 10h - 11h à 13h
-                </option>
+                    {{ horaire.label }}
 
-                <option value="Soir - 15h à 17h">
-                    Soir - 15h à 17h
                 </option>
 
             </select>
