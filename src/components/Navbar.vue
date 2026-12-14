@@ -59,12 +59,6 @@
         </li>
 
         <li>
-          <RouterLink to="/horaires">
-            Horaires
-          </RouterLink>
-        </li>
-
-        <li>
           <RouterLink to="/contact">
             Contact
           </RouterLink>

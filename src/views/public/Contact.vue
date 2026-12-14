@@ -100,11 +100,13 @@ Téléphone
 
 
 <p>
-+221 77 000 00 00
++221 33 961 62 76
+<br>
++221 77 326 22 67
 </p>
 
 
-<a href="tel:+221770000000" class="card-btn">
+<a href="tel:+221773262267" class="card-btn">
 
 Appeler
 
@@ -142,11 +144,11 @@ Email
 
 
 <p>
-contact@cre.sn
+crediougop1@gmail.com
 </p>
 
 
-<a href="mailto:contact@cre.sn" class="card-btn">
+<a href="mailto:crediougop1@gmail.com" class="card-btn">
 
 Email
 
@@ -211,7 +213,7 @@ Notre équipe vous accompagne.
 
 <i class="bi bi-clock"></i>
 
-Horaires : Lundi - Vendredi 08h - 17h
+Horaires : Lundi - Vendredi 09h - 17h
 
 </div>
 
@@ -230,7 +232,7 @@ Centre de Recherche et d'Essais
 
 <i class="bi bi-envelope"></i>
 
-contact@cre.sn
+crediougop1@gmail.com
 
 </div>
 
@@ -401,12 +403,12 @@ Suivez toutes nos actualités.
 <div class="social-links">
 
 
-<a href="#">
+<a href="https://www.facebook.com/profile.php?id=61597079562678">
 <i class="fab fa-facebook-f"></i>
 </a>
 
 
-<a href="#">
+<a href="https://www.linkedin.com/in/cre-diougop-peulh-0b8176454/">
 <i class="fab fa-linkedin-in"></i>
 </a>
 
@@ -872,9 +874,9 @@ z-index:2;
 
 padding:
 
-15px 
-15px 
-15px 
+15px
+15px
+15px
 50px;
 
 
@@ -1120,7 +1122,3 @@ font-size:32px;
 
 
 </style>
-
-
-
-

@@ -49,12 +49,12 @@
 
 
                 <p>
-                    📧 contact@cre.sn
+                    📧 crediougop1@gmail.com
                 </p>
 
 
                 <p>
-                    📞 77 000 00 00
+                    📞 33 961 62 76 / 77 326 22 67
                 </p>
 
 
@@ -70,34 +70,22 @@
 
 
 
-            <!-- Adresse -->
+<!-- Adresse -->
+<div class="footer-section">
+    <h5>Adresse</h5>
 
-            <div class="footer-section">
+    <p>
+        📍 CRE Diougoup Peuhl, Boston, Saint-Louis - Sénégal
+    </p>
 
+    <p>
+        Centre de Recherche et d'Essais
+    </p>
 
-                <h5>
-                    Adresse
-                </h5>
-
-
-                <p>
-                    📍 Saint-Louis - Sénégal
-                </p>
-
-
-                <p>
-                    Centre de Recherche et d'Essais
-                </p>
-
-
-                <p>
-                    🕘 Lun - Ven : 08h - 18h
-                </p>
-
-
-            </div>
-
-
+    <p>
+        🕘 Lun - Ven : 09h - 17h
+    </p>
+</div>
 
         </div>
 
@@ -129,7 +117,7 @@
 
 
 
-   <style scoped>
+<style scoped>
 
 /************************
  FOOTER GENERAL
